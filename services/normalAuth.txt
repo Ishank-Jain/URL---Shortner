@@ -1,0 +1,38 @@
+/*
+Map ka kaam hota hai ➔
+Key -> Value store karna. key value pair ko store karna
+
+Yahan:
+Session ID (Key)	User Data (Value)
+abc123	                {name: "Ishank", role: "Admin" }
+xyz789	                { name: "Shreyansh", role: "User" }
+
+🎯 Summary
+Function	            Kaam
+setUser(id, user)	    Session id ko user data se link(map) karta hai
+getUser(id)	            Us session id ka user data nikalta hai
+Map()	                Temporary memory storage (in-memory state diary)
+
+⚠️ Real World Limitation
+Problem	Kya Hoga?
+Server Restart	            Map ka data ud jayega
+Multiple Servers	        Agar tumhara app scaling karta hai (load balancer), toh har server alag alag Map banayega
+Memory Leak	                Agar sessions ko manually expire nahi kiya toh memory bhar sakti hai
+
+*/
+
+const sessionIdtoUserMap = new Map()  // jab bhi hum refresh karenge to ye map khaali ho jayega matlab saari sessionId to User mapp remove ho jayenge
+// diary jisme states ki mapping ho rahi hai
+
+function setUser(id, user){
+    sessionIdtoUserMap.set(id, user) // mapping kar deta hai ye
+}
+
+function getUser(id){
+    return sessionIdtoUserMap.get(id)
+}
+
+module.exports = {
+    setUser,
+    getUser
+}

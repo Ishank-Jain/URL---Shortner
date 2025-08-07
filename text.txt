@@ -1,0 +1,12 @@
+`
+        <html>
+            <head></head>
+            <body>
+                <ol>
+                    ${ 
+                        allURL.map(index => `<li> ${index.shortenId} - <u>${index.origId}</u> - <b>${index.visitHistory.length}</b> </li>`).join('')
+                    }
+                </ol>
+            </body>
+        </html>
+    `

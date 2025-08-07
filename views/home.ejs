@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f4f6f8;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 800px;
+        margin: 40px auto;
+        background: #fff;
+        padding: 30px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        border-radius: 10px;
+    }
+
+    h1, h2 {
+        text-align: center;
+        color: #333;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    th, td {
+        border: 1px solid #ddd;
+        padding: 12px 15px;
+        text-align: center;
+        color: black;
+    }
+
+    th {
+        background-color: #4CAF50;
+        color: white;
+    }
+
+    tr:nth-child(even){
+        background-color: #f9f9f9;
+    }
+
+    input[type="text"], input[type="email"], input[type="password"] {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0 20px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    .btn {
+        background: #4CAF50;
+        color: white;
+        padding: 10px 25px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+        background: #45a049;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .link {
+        color: #4CAF50;
+        text-decoration: none;
+    }
+
+    .link:hover {
+        text-decoration: underline;
+    }
+</style>
+
+    <style>
+        body{
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            padding: 0 5% 0 5% ;
+            /* background: url('../background.webp') no-repeat center center fixed; */
+        }
+        table {
+            width: 80%;
+            margin: auto;
+            border-collapse: collapse;
+            text-align: center;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            color: black
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>home page</title>
+</head>
+<body>
+    <u><h1>URL Shortner</h1></u>
+    <div>
+        <!-- action -> kis route par method karega , abb hamari req(method) backend me jaati hai--> 
+        <form action="/url" method="post"> 
+            <label for="">Enter Your Original URL</label>
+            <input type="text" name="url" id="" placeholder="https://www.example.com" / >
+            <button type="submit" style="background-color: red; ">Generate</button>
+        </form>
+        <br>
+    </div>
+    <div>
+        <% if (locals.id) { %> <!-- locals -> backend se data aaya vo locals me save ho jata hai -->
+            <h5>The shortId is : http://localhost:2222/url/<%= id %></h5>
+        <% } %>
+    </div>
+    <div style="margin-top: 30px" >
+        <% if (locals.urls) { %>
+            <table>
+                <thead>
+                    <th>S.no</th>
+                    <th>Original Id</th>
+                    <th>Shorten Id</th>
+                    <th>Total Clicks</th>
+                    <th>Created By</th>
+                </thead>
+                <tbody>
+                    <% urls.forEach((url, index) => { %>
+                        <tr>
+                            <td><%= index + 1 %></td>
+                            <td><%= url.origId %></td>
+                            <td><%= url.shortenId %></td>
+                            <td><%= url.visitHistory.length %></td>
+                            <td><%= url.createdBy.name %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        <% } %>
+    </div>
+</body>
+</html>

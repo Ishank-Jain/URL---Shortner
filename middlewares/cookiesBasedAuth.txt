@@ -1,0 +1,34 @@
+// mere paas browser pr cookie aa gayi hai abb merko bas middleware banake us cookie ki value daalni hai 
+// jisse jab bhi me dubara url pe aaunga jab log in karna nahi pagega
+// jp bhi user hai uski ID cookie automaticaaly save kar legi
+
+const { getUser } = require('../services/auth')
+
+async function restrictToLoggedInUser(req, res, next) {     // check bhi karega aur fir agar logged in nahi ho to login page par bhej dega
+
+    const userUid = req.cookies.uid     // pehle user ki uid nikali aur save kar di userUid me
+    console.log('cookies: ', req.cookies);
+    if (!userUid) return res.redirect('/login')    // agar uid nahi mili matlab user Uid nahi bani -> fir dubara login kar jisse uid banegi
+
+    const user = getUser(userUid) // fir uid se getUser karke mapping me se user nikal liya
+
+    if (!user) return res.redirect('/login')     // agar jab bhi user nahi mila matlab login hi dhang se nahi hua to dubara login kar jisse uid banegi aur usse sahi user milega
+
+    req.user = user
+    next()
+}
+
+async function checkAuth(req, res, next) { // bs check kar raha hai ki tum logged in hoya nahi ho 
+
+    const userUid = req.cookies.uid
+
+    const user = getUser(userUid)
+
+    req.user = user
+    next()
+}
+
+module.exports = {
+    restrictToLoggedInUser,
+    checkAuth
+}
